@@ -6,8 +6,8 @@
     "email": "developer.vinicius.andrade@gmail.com"
   },
   "metadata": {
-    "description": "Opinionated, project-agnostic guidelines that tell coding agents how to refactor, develop and migrate, orchestrate code and operate a homelab, one plugin per action, one skill per stack.",
-    "version": "2.3.0"
+    "description": "Opinionated, project-agnostic guidelines that tell coding agents how to refactor, develop and migrate, orchestrate code, reuse recorded recipes and operate a homelab, one plugin per action, one skill per stack.",
+    "version": "2.4.0"
   },
   "plugins": [
     {
@@ -109,6 +109,25 @@
         "./skills/homelab/services",
         "./skills/homelab/network",
         "./skills/homelab/media"
+      ],
+      "homepage": "https://github.com/dev-vinicius-andrade/dev-agent-skills"
+    },
+    {
+      "name": "reuse",
+      "description": "Reuse guidelines for coding agents. Skills: reuse:recipes (find, run, record and update proven, parameterized procedures kept in a private memory vault).",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "category": "productivity",
+      "keywords": [
+        "recipes",
+        "runbooks",
+        "memory-vault",
+        "automation",
+        "operations"
+      ],
+      "skills": [
+        "./skills/reuse/recipes"
       ],
       "homepage": "https://github.com/dev-vinicius-andrade/dev-agent-skills"
     },

@@ -16,6 +16,7 @@ Skills are grouped by **action**; each action is one plugin, each stack-specific
 | `migrate:dotnet` | `migrate` | `dotnet` | `skills/migrate/dotnet/` |
 | `orchestrate:team` | `orchestrate` | `team` | `skills/orchestrate/team/` |
 | `develop:react` | `develop` | `react` | `skills/develop/react/` |
+| `reuse:recipes` | `reuse` | `recipes` | `skills/reuse/recipes/` |
 | `homelab:services` | `homelab` | `services` | `skills/homelab/services/` |
 | `homelab:network` | `homelab` | `network` | `skills/homelab/network/` |
 | `homelab:media` | `homelab` | `media` | `skills/homelab/media/` |
@@ -32,6 +33,7 @@ Skills are grouped by **action**; each action is one plugin, each stack-specific
 | `migrate:dotnet` | Retarget C#/.NET to a newer framework: inventory, crossed version packs, leaf-first upgrade, contract checks, optional modernization | [skills/migrate/dotnet](skills/migrate/dotnet/SKILL.md) |
 | `orchestrate:team` | Run a task as a team of subagents: orchestrator, architect, parallel developers on the right stack skills, testers for happy path and user mistakes | [skills/orchestrate/team](skills/orchestrate/team/SKILL.md) |
 | `develop:react` | New React/TypeScript components, hooks and features, same references as `refactor:react` | [skills/develop/react](skills/develop/react/SKILL.md) |
+| `reuse:recipes` | Find a recipe before a repeatable task and record or fix it after: parameterized steps, checks and traps kept in a private memory vault, no secrets | [skills/reuse/recipes](skills/reuse/recipes/SKILL.md) |
 | `homelab:services` | Deploy, upgrade, debug self-hosted services on Docker Compose / Portainer / Kubernetes / Helm: source of truth first, pinned versions, backups, health checks | [skills/homelab/services](skills/homelab/services/SKILL.md) |
 | `homelab:network` | DNS, reverse proxy, TLS, VPN, firewall, VLANs: hop-by-hop changes, lockout prevention, no admin exposure | [skills/homelab/network](skills/homelab/network/SKILL.md) |
 | `homelab:media` | Media server, *arr stack and Home Assistant: consistent paths, backups before upgrades, no physical device triggered without a yes | [skills/homelab/media](skills/homelab/media/SKILL.md) |
@@ -41,6 +43,7 @@ Which one?
 - Changing structure without changing behavior: `refactor:*`. Adding or fixing behavior: `develop:*`. Moving to a newer framework version: `migrate:*`. Big or multi-part work to split across parallel agents: `orchestrate:team`, which routes each package to the skills above.
 - C#/.NET (any target, layered or not): `*:dotnet`. The skill reads the target framework and C# version and loads the matching version packs.
 - React / TypeScript: `*:react`.
+- Repeating a task done before, or saving how it was done: `reuse:recipes`, alongside the skill that guides the work itself.
 - Operating a self-hosted lab: `homelab:services` (apps and containers), `homelab:network` (reaching them), `homelab:media` (media and home automation).
 
 ## Install
@@ -54,6 +57,7 @@ Which one?
 /plugin install migrate@dev-agent-skills
 /plugin install orchestrate@dev-agent-skills
 /plugin install homelab@dev-agent-skills
+/plugin install reuse@dev-agent-skills
 ```
 
 Installing a plugin installs every skill of that action (e.g. all `refactor:*` skills). Invoke `/refactor:dotnet`, `/develop:dotnet`, ..., or let the agent pick a skill from its description.

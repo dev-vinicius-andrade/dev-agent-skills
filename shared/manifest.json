@@ -77,6 +77,9 @@
       "homelab/inventory.md",
       "homelab/safety.md"
     ],
+    "skills/reuse/recipes": [
+      "core/commit-hygiene.md"
+    ],
     "skills/orchestrate/team": [
       "core/clean-code.md",
       "core/commit-hygiene.md"
