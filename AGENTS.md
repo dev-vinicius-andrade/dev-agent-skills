@@ -34,6 +34,12 @@ Rules for any agent (or human) adding or editing skills here.
 - New release: add one pack, update the support table in the selector, bump the plugins. Never fork a skill per version.
 - Facts in packs come from official release notes; verify API names before adding them.
 
+## Plugin hooks
+
+- A plugin may ship hooks when a skill depends on something happening on its own. Declare them as an inline `hooks` object in the plugin's entry in `marketplace.json`: with `strict: false` and no `plugin.json`, a path to a hook file does not run. Do not add a root `hooks/hooks.json`, because every plugin shares the root source.
+- Keep the script in the skill's `scripts/` folder and reference it with `${CLAUDE_PLUGIN_ROOT}`. No machine paths.
+- A hook must never block a session when it fails, stays silent when its setup is missing, has an off switch, and is described in `SKILL.md` and `README.md`.
+
 ## Adding a skill
 
 1. Copy `template/SKILL.md` to `skills/<action>/<stack>/SKILL.md`. The folder name must equal the frontmatter `name`.

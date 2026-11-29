@@ -70,6 +70,20 @@ Record when the task succeeded **and** is likely to happen again (same task with
 6. Set the status honestly: `active` only after the steps ran end to end as written and Verify passed; otherwise `draft`. Set `verified` to the date of that run, or `never`.
 7. Update the recipe index, run the vault's linter if it has one, and commit only the files you wrote when the vault's rules have its commands commit. Never push unless the rules or the user say so.
 
+## Capture on request
+
+Invoked with no task to run (`/reuse:recipes`, "save how we did this", or the reminder below), record from the current session. With a task named, record only that one; otherwise every task that qualifies under Record. A recipe answers three questions:
+
+- **What was the task, in general?** Use when / Do not use when, without this run's names.
+- **How was it solved?** Preconditions, steps, verify, rollback, traps.
+- **How is it reused?** Parameters, needs approval, open questions.
+
+Nothing qualifies: write nothing and say so in one line.
+
+## Automatic reminder (Claude Code)
+
+Installing the `reuse` plugin adds a Stop hook ([scripts/recipe_stop_hook.py](scripts/recipe_stop_hook.py), needs Python 3). When a turn ran operational commands that did not fail and no recipe was written afterwards, it asks for one: at most 3 times per session, each only after new commands. It needs `VAULT_DIR` and looks only at `<vault>/recipes/`. `VAULT_RECIPE_HOOK=off` switches it off. Work done through HTTP APIs, a browser or MCP tools does not trigger it. Copied or uploaded as a plain skill folder, the hook is not active.
+
 ## Maintain
 
 - A step failed or changed: fix the recipe in the same session, bump `updated`, and keep `active` only if the corrected steps ran and verified.

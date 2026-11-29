@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Opinionated, project-agnostic guidelines that tell coding agents how to refactor, develop and migrate, orchestrate code, reuse recorded recipes and operate a homelab, one plugin per action, one skill per stack.",
-    "version": "2.4.0"
+    "version": "2.5.0"
   },
   "plugins": [
     {
@@ -114,8 +114,8 @@
     },
     {
       "name": "reuse",
-      "description": "Reuse guidelines for coding agents. Skills: reuse:recipes (find, run, record and update proven, parameterized procedures kept in a private memory vault).",
-      "version": "1.0.0",
+      "description": "Reuse guidelines for coding agents. Skills: reuse:recipes (find, run, record and update proven, parameterized procedures kept in a private memory vault). Includes a Stop hook that asks to record a recipe after operational work (needs Python 3 and VAULT_DIR).",
+      "version": "1.1.0",
       "source": "./",
       "strict": false,
       "category": "productivity",
@@ -129,6 +129,19 @@
       "skills": [
         "./skills/reuse/recipes"
       ],
+      "hooks": {
+        "Stop": [
+          {
+            "hooks": [
+              {
+                "type": "command",
+                "command": "python \"${CLAUDE_PLUGIN_ROOT}/skills/reuse/recipes/scripts/recipe_stop_hook.py\" || python3 \"${CLAUDE_PLUGIN_ROOT}/skills/reuse/recipes/scripts/recipe_stop_hook.py\" || exit 0",
+                "timeout": 15
+              }
+            ]
+          }
+        ]
+      },
       "homepage": "https://github.com/dev-vinicius-andrade/dev-agent-skills"
     },
     {

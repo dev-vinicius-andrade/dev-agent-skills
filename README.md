@@ -60,7 +60,7 @@ Which one?
 /plugin install reuse@dev-agent-skills
 ```
 
-Installing a plugin installs every skill of that action (e.g. all `refactor:*` skills). Invoke `/refactor:dotnet`, `/develop:dotnet`, ..., or let the agent pick a skill from its description.
+Installing a plugin installs every skill of that action (e.g. all `refactor:*` skills). The `reuse` plugin also adds a Stop hook that asks the agent to record a recipe after operational work; it needs Python 3 and `VAULT_DIR`, and `VAULT_RECIPE_HOOK=off` switches it off. Invoke `/refactor:dotnet`, `/develop:dotnet`, ..., or let the agent pick a skill from its description.
 
 Update later with `/plugin marketplace update dev-agent-skills`.
 
