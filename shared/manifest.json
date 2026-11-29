@@ -76,6 +76,10 @@
       "core/commit-hygiene.md",
       "homelab/inventory.md",
       "homelab/safety.md"
+    ],
+    "skills/orchestrate/team": [
+      "core/clean-code.md",
+      "core/commit-hygiene.md"
     ]
   }
 }

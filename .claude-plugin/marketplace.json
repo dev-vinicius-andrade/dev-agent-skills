@@ -6,8 +6,8 @@
     "email": "developer.vinicius.andrade@gmail.com"
   },
   "metadata": {
-    "description": "Opinionated, project-agnostic guidelines that tell coding agents how to refactor, develop and migrate code and operate a homelab, one plugin per action, one skill per stack.",
-    "version": "2.2.0"
+    "description": "Opinionated, project-agnostic guidelines that tell coding agents how to refactor, develop and migrate, orchestrate code and operate a homelab, one plugin per action, one skill per stack.",
+    "version": "2.3.0"
   },
   "plugins": [
     {
@@ -109,6 +109,27 @@
         "./skills/homelab/services",
         "./skills/homelab/network",
         "./skills/homelab/media"
+      ],
+      "homepage": "https://github.com/dev-vinicius-andrade/dev-agent-skills"
+    },
+    {
+      "name": "orchestrate",
+      "description": "Orchestration guidelines for coding agents. Skills: orchestrate:team (run a task as a team of subagents: orchestrator, architect, parallel developers routed to stack skills, testers that test the happy path and the mistake-making user).",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "category": "productivity",
+      "keywords": [
+        "orchestration",
+        "subagents",
+        "parallel",
+        "delegation",
+        "team",
+        "architecture",
+        "testing"
+      ],
+      "skills": [
+        "./skills/orchestrate/team"
       ],
       "homepage": "https://github.com/dev-vinicius-andrade/dev-agent-skills"
     }
