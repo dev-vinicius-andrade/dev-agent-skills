@@ -63,7 +63,7 @@ A recipe is never approval. Anything destructive, costly, outward-facing or list
 Record when the task succeeded **and** is likely to happen again (same task with other values, or a routine operation), or when the user asks. Skip one-off fixes and steps any agent gets right from the repository's README in one try. When the user did not ask, say in one line what you recorded.
 
 1. Search first. Same task: update that recipe. Never keep two recipes for one task.
-2. Write the shortest path that works, not the history of the session. Leave out dead ends; keep a failure only as a trap with its fix.
+2. Write the shortest path that works, not the history of the session. Leave out dead ends, but keep every failure that came before the working result as a trap: the symptom (exact error line, secrets removed), the cause and the fix. A trap that applies beyond this task (a tool's behavior) also goes where the vault's rules put reusable insights, linked from the recipe. A failure with no known cause is an open question, not a trap.
 3. Replace instance values with parameters. Keep stable lab conventions (how an ID or address is derived) as parameter rules.
 4. Copy commands from what actually ran, with the shell and working directory. Mark any command you did not run as `(not run)`.
 5. When the repository already scripts a step, call the script instead of copying its body. Link the source of truth instead of duplicating it.
@@ -82,7 +82,7 @@ Nothing qualifies: write nothing and say so in one line.
 
 ## Automatic reminder (Claude Code)
 
-Installing the `reuse` plugin adds a Stop hook ([scripts/recipe_stop_hook.py](scripts/recipe_stop_hook.py), needs Python 3). When a turn ran operational commands that did not fail and no recipe was written afterwards, it asks for one: at most 3 times per session, each only after new commands. It needs `VAULT_DIR` and looks only at `<vault>/recipes/`. `VAULT_RECIPE_HOOK=off` switches it off. Work done through HTTP APIs, a browser or MCP tools does not trigger it. Copied or uploaded as a plain skill folder, the hook is not active.
+Installing the `reuse` plugin adds a Stop hook ([scripts/recipe_stop_hook.py](scripts/recipe_stop_hook.py), needs Python 3). When a turn ran operational commands that did not fail and no recipe was written afterwards, it asks for one: at most 3 times per session, each only after new commands. When a command type failed earlier in the session and worked later, the reminder names it so the failure is saved as a trap; the match is by command type (such as `docker run`), not by exact command, so check that the failure and the success belong to the same task. It needs `VAULT_DIR` and looks only at `<vault>/recipes/`. `VAULT_RECIPE_HOOK=off` switches it off. Work done through HTTP APIs, a browser or MCP tools does not trigger it. Copied or uploaded as a plain skill folder, the hook is not active.
 
 ## Maintain
 
