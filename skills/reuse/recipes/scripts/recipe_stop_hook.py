@@ -2,7 +2,8 @@
 """Stop hook of the `reuse` plugin: ask the agent to record a recipe after operational work.
 
 Reads the hook input JSON on stdin. It prints a `block` decision when this session ran
-operational commands that no recipe covers yet, and prints nothing otherwise. It always
+operational commands that no recipe covers yet, and prints nothing otherwise. Commands that
+failed before they worked are named in the reminder, so the failures are kept as traps. It always
 exits 0: a broken hook must never block a session. Standard library only.
 
 It stays silent when no memory vault is configured (VAULT_DIR) or when
@@ -58,8 +59,9 @@ def normalized(path):
 
 
 def operational_work(path, recipes):
-    """Return (operational commands that did not fail, in order; whether a recipe was written after the last one)."""
-    pending, done, recorded = {}, [], False
+    """Return (commands that worked, in order; for each, whether the same command had failed before it;
+    whether a recipe was written after the last one that worked)."""
+    pending, done, recovered, failed, recorded = {}, [], [], set(), False
     prefix = normalized(recipes) + os.sep
     with open(path, encoding="utf-8", errors="replace") as handle:
         for line in handle:
@@ -85,10 +87,16 @@ def operational_work(path, recipes):
                             recorded = True
                 elif block.get("type") == "tool_result":
                     found = pending.pop(block.get("tool_use_id"), None)
-                    if found and not block.get("is_error"):
-                        done += found
-                        recorded = False
-    return done, recorded
+                    if not found:
+                        continue
+                    if block.get("is_error"):
+                        failed.update(found)
+                        continue
+                    done += found
+                    recovered += [kind in failed for kind in found]
+                    failed.difference_update(found)  # the first success settles the failure
+                    recorded = False
+    return done, recovered, recorded
 
 
 def state_path(session):
@@ -110,13 +118,19 @@ def save_state(path, state):
         json.dump(state, handle)
 
 
-def reminder(kinds):
-    # Only the matched verbs are repeated, never the arguments: those can hold secrets.
-    return ("Recipe check (reuse plugin Stop hook): this session ran operational commands (%s). "
+def reminder(kinds, retried):
+    # Only the matched verbs are repeated, never the arguments or error text: those can hold secrets.
+    text = ("Recipe check (reuse plugin Stop hook): this session ran operational commands (%s). "
             "If a task finished successfully and is likely to happen again, record or update its recipe "
             "now with the reuse:recipes skill: what the task was in general, how it was solved and how "
             "to reuse it, with no secret values. If the task is unfinished, failed, one-off or already "
             "recorded, write nothing, say so in one line and stop." % ", ".join(kinds))
+    if retried:
+        text += (" These commands failed first and worked later (%s): record each failure as a trap with "
+                 "the symptom (the exact error line, secrets removed), the cause and the fix, in the recipe "
+                 "or, when it applies beyond that task, as a note the vault's rules call for."
+                 % ", ".join(retried))
+    return text
 
 
 def stop(data):
@@ -126,7 +140,7 @@ def stop(data):
     transcript = data.get("transcript_path")
     if not vault or not transcript or not os.path.isfile(transcript):
         return
-    done, recorded = operational_work(transcript, os.path.join(vault, "recipes"))
+    done, recovered, recorded = operational_work(transcript, os.path.join(vault, "recipes"))
     path = state_path(str(data.get("session_id") or "unknown"))
     state = load_state(path)
     if len(done) <= state["seen"]:
@@ -134,7 +148,10 @@ def stop(data):
     ask = not recorded and state["asks"] < MAX_ASKS
     save_state(path, {"seen": len(done), "asks": state["asks"] + int(ask)})
     if ask:
-        print(json.dumps({"decision": "block", "reason": reminder(sorted(set(done[state["seen"]:])))}))
+        fresh = list(zip(done, recovered))[state["seen"]:]
+        kinds = sorted({kind for kind, _ in fresh})
+        retried = sorted({kind for kind, after_failure in fresh if after_failure})
+        print(json.dumps({"decision": "block", "reason": reminder(kinds, retried)}))
 
 
 def main():
