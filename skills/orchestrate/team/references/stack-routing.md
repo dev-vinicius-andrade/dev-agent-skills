@@ -13,7 +13,7 @@ Which skills a developer (and its tester) loads. Pick by the **package's** stack
 | React / TypeScript frontend | restructure without behavior change | `refactor:react` |
 | Vue frontend | any | `vue-best-practices` and, for state, `vue-pinia-best-practices` (plus `vue-router-best-practices`, `vue-testing-best-practices` when the package touches routing or tests) + design guidelines |
 | Any frontend producing new UI | new page, component, layout | the design guidelines skill (`design-philosophy` where installed) **before** writing markup |
-| Self-hosted services, network, media | deploy, configure, debug | `homelab:services`, `homelab:network`, `homelab:media` |
+| Self-hosted services, network, media | deploy, configure, debug | `homelab:services`, `homelab:network`, `homelab:media` (from the `homelab-agent-skills` marketplace) |
 | Stack with no skill | any | `clean-code.md` + `commit-hygiene.md` from this skill, and the repository's conventions |
 
 ## Rules
