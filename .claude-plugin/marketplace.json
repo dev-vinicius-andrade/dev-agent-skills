@@ -6,8 +6,8 @@
     "email": "developer.vinicius.andrade@gmail.com"
   },
   "metadata": {
-    "description": "Opinionated, project-agnostic guidelines that tell coding agents how to refactor, develop and migrate, orchestrate code, reuse recorded recipes and operate a homelab, one plugin per action, one skill per stack.",
-    "version": "2.6.0"
+    "description": "Opinionated, project-agnostic guidelines that tell coding agents how to refactor, develop and migrate, orchestrate code and reuse recorded recipes, one plugin per action, one skill per stack.",
+    "version": "3.0.0"
   },
   "plugins": [
     {
@@ -84,38 +84,9 @@
       "homepage": "https://github.com/dev-vinicius-andrade/dev-agent-skills"
     },
     {
-      "name": "homelab",
-      "description": "Homelab operation guidelines for agents, one skill per area, reading lab facts from a private memory vault or inventory. Skills: homelab:services (Docker Compose, Portainer, Kubernetes, Helm, helmfile), homelab:network (DNS, reverse proxy, TLS, VPN, firewall, VLANs), homelab:media (media server, *arr stack, Home Assistant).",
-      "version": "1.0.0",
-      "source": "./",
-      "strict": false,
-      "category": "operations",
-      "keywords": [
-        "homelab",
-        "self-hosted",
-        "docker",
-        "docker-compose",
-        "kubernetes",
-        "helm",
-        "traefik",
-        "dns",
-        "tls",
-        "vpn",
-        "home-assistant",
-        "media-server",
-        "memory-vault"
-      ],
-      "skills": [
-        "./skills/homelab/services",
-        "./skills/homelab/network",
-        "./skills/homelab/media"
-      ],
-      "homepage": "https://github.com/dev-vinicius-andrade/dev-agent-skills"
-    },
-    {
       "name": "reuse",
       "description": "Reuse guidelines for coding agents. Skills: reuse:recipes (find, run, record and update proven, parameterized procedures kept in a private memory vault). Includes a Stop hook that asks to record a recipe, and the failures that came before it, after operational work (needs Python 3 and VAULT_DIR).",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": "./",
       "strict": false,
       "category": "productivity",
@@ -147,7 +118,7 @@
     {
       "name": "orchestrate",
       "description": "Orchestration guidelines for coding agents. Skills: orchestrate:team (run a task as a team of subagents: orchestrator, architect, parallel developers routed to stack skills, testers that test the happy path and the mistake-making user).",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "source": "./",
       "strict": false,
       "category": "productivity",

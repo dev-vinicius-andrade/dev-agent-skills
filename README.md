@@ -1,6 +1,8 @@
 # dev-agent-skills
 
-A marketplace of agent skills: opinionated, project-agnostic guidelines that tell coding agents **how** to do a kind of work (refactor, develop, migrate, operate a homelab) the way I want it done, in any repository.
+A marketplace of agent skills: opinionated, project-agnostic guidelines that tell coding agents **how** to do a kind of work (refactor, develop, migrate, orchestrate, reuse recipes) the way I want it done, in any repository.
+
+Homelab skills (`homelab:services`, `homelab:network`, `homelab:media`) live in the sibling marketplace [homelab-agent-skills](https://github.com/dev-vinicius-andrade/homelab-agent-skills).
 
 Every skill is a plain folder with a `SKILL.md`, so it works with Claude Code, the Claude apps, and any other agent that can read Markdown instructions.
 
@@ -17,9 +19,6 @@ Skills are grouped by **action**; each action is one plugin, each stack-specific
 | `orchestrate:team` | `orchestrate` | `team` | `skills/orchestrate/team/` |
 | `develop:react` | `develop` | `react` | `skills/develop/react/` |
 | `reuse:recipes` | `reuse` | `recipes` | `skills/reuse/recipes/` |
-| `homelab:services` | `homelab` | `services` | `skills/homelab/services/` |
-| `homelab:network` | `homelab` | `network` | `skills/homelab/network/` |
-| `homelab:media` | `homelab` | `media` | `skills/homelab/media/` |
 | `bootstrap:dotnet-api` *(planned)* | `bootstrap` | `dotnet-api` | `skills/bootstrap/dotnet-api/` |
 | `bootstrap:dotnet-worker` *(planned)* | `bootstrap` | `dotnet-worker` | `skills/bootstrap/dotnet-worker/` |
 
@@ -34,9 +33,6 @@ Skills are grouped by **action**; each action is one plugin, each stack-specific
 | `orchestrate:team` | Run a task as a team of subagents: orchestrator, architect, parallel developers on the right stack skills, testers for happy path and user mistakes | [skills/orchestrate/team](skills/orchestrate/team/SKILL.md) |
 | `develop:react` | New React/TypeScript components, hooks and features, same references as `refactor:react` | [skills/develop/react](skills/develop/react/SKILL.md) |
 | `reuse:recipes` | Find a recipe before a repeatable task and record or fix it after: parameterized steps, checks and traps kept in a private memory vault, no secrets | [skills/reuse/recipes](skills/reuse/recipes/SKILL.md) |
-| `homelab:services` | Deploy, upgrade, debug self-hosted services on Docker Compose / Portainer / Kubernetes / Helm: source of truth first, pinned versions, backups, health checks | [skills/homelab/services](skills/homelab/services/SKILL.md) |
-| `homelab:network` | DNS, reverse proxy, TLS, VPN, firewall, VLANs: hop-by-hop changes, lockout prevention, no admin exposure | [skills/homelab/network](skills/homelab/network/SKILL.md) |
-| `homelab:media` | Media server, *arr stack and Home Assistant: consistent paths, backups before upgrades, no physical device triggered without a yes | [skills/homelab/media](skills/homelab/media/SKILL.md) |
 
 Which one?
 
@@ -44,7 +40,6 @@ Which one?
 - C#/.NET (any target, layered or not): `*:dotnet`. The skill reads the target framework and C# version and loads the matching version packs.
 - React / TypeScript: `*:react`.
 - Repeating a task done before, or saving how it was done: `reuse:recipes`, alongside the skill that guides the work itself.
-- Operating a self-hosted lab: `homelab:services` (apps and containers), `homelab:network` (reaching them), `homelab:media` (media and home automation).
 
 ## Install
 
@@ -56,7 +51,6 @@ Which one?
 /plugin install develop@dev-agent-skills
 /plugin install migrate@dev-agent-skills
 /plugin install orchestrate@dev-agent-skills
-/plugin install homelab@dev-agent-skills
 /plugin install reuse@dev-agent-skills
 ```
 
@@ -84,15 +78,6 @@ Skills hold defaults, not project facts. Each one starts by discovering the targ
 2. Conventions the repository documents (`AGENTS.md`, `CLAUDE.md`, `README`, `docs/`, `.editorconfig`, ...).
 3. The skill's defaults.
 
-## Homelab skills and a memory vault
-
-The `homelab:*` skills hold rules only. Your lab's facts (hosts, addresses, VLANs, domains, routes, admin API locations, backup paths, past decisions and traps) belong in a **private** place the skills read before acting and update after:
-
-- **Recommended: a private memory vault.** A private git repository (e.g. an Obsidian vault) with a root `CLAUDE.md` stating its rules, one folder per project (facts, decision notes, session logs) and `/resume`, `/save`, `/memorize` commands or session hooks. Every session then starts from what earlier sessions learned. Point agents at it with `VAULT_DIR` or your global agent instructions.
-- Or a private inventory file: `HOMELAB_INVENTORY=/path/to/inventory.md`, `homelab/inventory.md` in your infrastructure repository, or `~/.homelab/inventory.md`.
-
-Never put those facts in this repository or any public one.
-
 ## Shared rules
 
 Rules used by more than one skill have one source in `shared/` and are copied into each skill's `references/` by a script, so skills stay portable while rules never drift:
@@ -104,7 +89,6 @@ Rules used by more than one skill have one source in `shared/` and are copied in
 | `shared/dotnet/test-strategy.md` | all .NET skills |
 | `shared/dotnet/*.md` | `refactor:dotnet`, `develop:dotnet`, `migrate:dotnet` (rules, code shape, domain model, mapping and performance, layers, tests) |
 | `shared/dotnet/versions.md`, `net8.md` ... `net11.md` | `refactor:dotnet`, `develop:dotnet`, `migrate:dotnet`: version selector and per-version packs (prefer / replace old -> new / traps) |
-| `shared/homelab/*.md` | all `homelab:*` skills: inventory and memory vault lookup, change-safety loop |
 | `shared/react/*.md` | `refactor:react`, `develop:react` (hooks and state, patterns, React 19 features, anti-patterns) |
 
 `shared/manifest.json` lists which sources go to which skill. Edit the source, never a generated copy, then:

@@ -7,7 +7,7 @@ description: >
   deploying, starting or restarting a server, provisioning, releasing, or setting up a machine or tool, to look for
   an existing recipe; use AFTER such a task succeeds, or when asked to "save a recipe", "remember how to do this",
   "how did we do X" or "do it like last time". A recipe says how one task is done; for the rules on changing live
-  homelab systems also use homelab:*. Not for decisions, session logs or general facts (use the vault's own
+  homelab systems also use homelab:* (homelab-agent-skills marketplace). Not for decisions, session logs or general facts (use the vault's own
   commands), and not for code style or design guidance (use develop:* or refactor:*).
 ---
 
