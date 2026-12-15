@@ -6,8 +6,8 @@
     "email": "developer.vinicius.andrade@gmail.com"
   },
   "metadata": {
-    "description": "Opinionated, project-agnostic guidelines that tell coding agents how to refactor, develop and migrate, orchestrate code and reuse recorded recipes, one plugin per action, one skill per stack.",
-    "version": "3.0.0"
+    "description": "Opinionated, project-agnostic guidelines that tell coding agents how to refactor, develop and migrate, orchestrate code, reuse recorded recipes and write as a human, one plugin per action, one skill per stack.",
+    "version": "3.1.0"
   },
   "plugins": [
     {
@@ -133,6 +133,32 @@
       ],
       "skills": [
         "./skills/orchestrate/team"
+      ],
+      "homepage": "https://github.com/dev-vinicius-andrade/dev-agent-skills"
+    },
+    {
+      "name": "write-as",
+      "description": "Writing guidelines for agents, one skill per persona. Skills: write-as:human (find and remove AI writing patterns in English and Brazilian Portuguese prose without changing meaning: rewrite, detect, edit-in-place and structure modes, context profiles and voice matching), write-as:human-developer (commit messages, PR descriptions, review comments, code comments, READMEs and changelogs that follow the repository's conventions and never claim what the diff does not show). Merges blader/humanizer and conorbronsdon/avoid-ai-writing (MIT).",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "category": "writing",
+      "keywords": [
+        "writing",
+        "editing",
+        "ai-writing",
+        "humanizer",
+        "prose",
+        "style",
+        "portuguese",
+        "commit-messages",
+        "pull-requests",
+        "code-review",
+        "documentation"
+      ],
+      "skills": [
+        "./skills/write-as/human",
+        "./skills/write-as/human-developer"
       ],
       "homepage": "https://github.com/dev-vinicius-andrade/dev-agent-skills"
     }

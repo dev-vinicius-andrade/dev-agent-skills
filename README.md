@@ -1,6 +1,6 @@
 # dev-agent-skills
 
-A marketplace of agent skills: opinionated, project-agnostic guidelines that tell coding agents **how** to do a kind of work (refactor, develop, migrate, orchestrate, reuse recipes) the way I want it done, in any repository.
+A marketplace of agent skills: opinionated, project-agnostic guidelines that tell coding agents **how** to do a kind of work (refactor, develop, migrate, orchestrate, reuse recipes, write as a human) the way I want it done, in any repository.
 
 Homelab skills (`homelab:services`, `homelab:network`, `homelab:media`) live in the sibling marketplace [homelab-agent-skills](https://github.com/dev-vinicius-andrade/homelab-agent-skills).
 
@@ -19,6 +19,8 @@ Skills are grouped by **action**; each action is one plugin, each stack-specific
 | `orchestrate:team` | `orchestrate` | `team` | `skills/orchestrate/team/` |
 | `develop:react` | `develop` | `react` | `skills/develop/react/` |
 | `reuse:recipes` | `reuse` | `recipes` | `skills/reuse/recipes/` |
+| `write-as:human` | `write-as` | `human` | `skills/write-as/human/` |
+| `write-as:human-developer` | `write-as` | `human-developer` | `skills/write-as/human-developer/` |
 | `bootstrap:dotnet-api` *(planned)* | `bootstrap` | `dotnet-api` | `skills/bootstrap/dotnet-api/` |
 | `bootstrap:dotnet-worker` *(planned)* | `bootstrap` | `dotnet-worker` | `skills/bootstrap/dotnet-worker/` |
 
@@ -33,6 +35,8 @@ Skills are grouped by **action**; each action is one plugin, each stack-specific
 | `orchestrate:team` | Run a task as a team of subagents: orchestrator, architect, parallel developers on the right stack skills, testers for happy path and user mistakes | [skills/orchestrate/team](skills/orchestrate/team/SKILL.md) |
 | `develop:react` | New React/TypeScript components, hooks and features, same references as `refactor:react` | [skills/develop/react](skills/develop/react/SKILL.md) |
 | `reuse:recipes` | Find a recipe before a repeatable task and record or fix it after: parameterized steps, checks and traps kept in a private memory vault, no secrets | [skills/reuse/recipes](skills/reuse/recipes/SKILL.md) |
+| `write-as:human` | Remove AI writing patterns from English and Brazilian Portuguese prose without changing meaning: rewrite, detect, edit-in-place and structure modes, context profiles, voice matching. Merges [humanizer](https://github.com/blader/humanizer) and [avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) (MIT) | [skills/write-as/human](skills/write-as/human/SKILL.md) |
+| `write-as:human-developer` | Commit messages, PR descriptions, review comments, code comments, READMEs and changelogs that read like a colleague wrote them: repository conventions first, nothing claimed that the diff or the session does not show | [skills/write-as/human-developer](skills/write-as/human-developer/SKILL.md) |
 
 Which one?
 
@@ -40,6 +44,7 @@ Which one?
 - C#/.NET (any target, layered or not): `*:dotnet`. The skill reads the target framework and C# version and loads the matching version packs.
 - React / TypeScript: `*:react`.
 - Repeating a task done before, or saving how it was done: `reuse:recipes`, alongside the skill that guides the work itself.
+- Text that reads like AI (posts, docs, emails, PR descriptions), or an audit for AI tells: `write-as:human`. Commits, PRs, reviews, code comments, READMEs and changelogs: `write-as:human-developer`.
 
 ## Install
 
@@ -52,6 +57,7 @@ Which one?
 /plugin install migrate@dev-agent-skills
 /plugin install orchestrate@dev-agent-skills
 /plugin install reuse@dev-agent-skills
+/plugin install write-as@dev-agent-skills
 ```
 
 Installing a plugin installs every skill of that action (e.g. all `refactor:*` skills). The `reuse` plugin also adds a Stop hook that asks the agent to record a recipe, with the failures that came before it as traps, after operational work; it needs Python 3 and `VAULT_DIR`, and `VAULT_RECIPE_HOOK=off` switches it off. Invoke `/refactor:dotnet`, `/develop:dotnet`, ..., or let the agent pick a skill from its description.

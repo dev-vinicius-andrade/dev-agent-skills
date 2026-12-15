@@ -68,6 +68,23 @@
     "skills/orchestrate/team": [
       "core/clean-code.md",
       "core/commit-hygiene.md"
+    ],
+    "skills/write-as/human": [
+      "writing/guardrails.md",
+      "writing/patterns.md",
+      "writing/word-tiers.md",
+      "writing/portuguese.md",
+      "writing/context-and-voice.md",
+      "writing/notice.md"
+    ],
+    "skills/write-as/human-developer": [
+      "writing/guardrails.md",
+      "writing/patterns.md",
+      "writing/word-tiers.md",
+      "writing/portuguese.md",
+      "writing/context-and-voice.md",
+      "writing/notice.md",
+      "core/commit-hygiene.md"
     ]
   }
 }
